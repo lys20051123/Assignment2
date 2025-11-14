@@ -1,0 +1,102 @@
+# TODO: Create your Kivy Layout in the kv language here
+
+BoxLayout:
+    orientation: 'horizontal'
+    padding: 10
+    spacing: 10
+
+    # Left side - Input and controls
+    BoxLayout:
+        orientation: 'vertical'
+        size_hint_x: 0.4
+        spacing: 10
+
+        Label:
+            text: 'Sort by:'
+            size_hint_y: None
+            height: 30
+
+        Spinner:
+            id: sort_spinner
+            text: 'Title'
+            values: app.sort_options
+            size_hint_y: None
+            height: 30
+            on_text: app.sort_songs(self.text)
+
+        Label:
+            text: 'Title'
+            size_hint_y: None
+            height: 30
+
+        TextInput:
+            id: title_input
+            multiline: False
+            write_tab: False
+            size_hint_y: None
+            height: 30
+
+        Label:
+            text: 'Artist'
+            size_hint_y: None
+            height: 30
+
+        TextInput:
+            id: artist_input
+            multiline: False
+            write_tab: False
+            size_hint_y: None
+            height: 30
+
+        Label:
+            text: 'Year'
+            size_hint_y: None
+            height: 30
+
+        TextInput:
+            id: year_input
+            multiline: False
+            write_tab: False
+            size_hint_y: None
+            height: 30
+
+        BoxLayout:
+            orientation: 'horizontal'
+            size_hint_y: None
+            height: 40
+            spacing: 10
+
+            Button:
+                text: 'Add Song'
+                on_press: app.add_song()
+
+            Button:
+                text: 'Clear'
+                on_press: app.clear_inputs()
+
+        Label:
+            id: bottom_status
+            text: ''
+            size_hint_y: None
+            height: 30
+            color: 1, 0, 0, 1  # Red color for error messages
+
+    # Right side - Song list
+    BoxLayout:
+        orientation: 'vertical'
+        spacing: 10
+
+        Label:
+            text: app.status_text
+            size_hint_y: None
+            height: 30
+            font_size: 18
+            bold: True
+
+        ScrollView:
+            BoxLayout:
+                id: songs_layout
+                orientation: 'vertical'
+                size_hint_y: None
+                height: self.minimum_height
+                spacing: 5
